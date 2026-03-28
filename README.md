@@ -90,7 +90,7 @@ How might you do a consumer performance test, I wonder?
 2. Take a look at `server.propertes`:
 
     ```
-    root@kafka-1:/# less /etc/kafka/server.properties
+    root@kafka-1:/# cat /etc/kafka/server.properties
     ```
 
     This is just an example broker configuration file. For complicated reasons, the actual configuration file the container uses is called `kafka.properties` and is created from environment variables in `docker-compose.yml`. 
@@ -98,7 +98,7 @@ How might you do a consumer performance test, I wonder?
 3. Take a look at `docker-compose.yml` environment variables and compare that to `kafka.properties`:
 
     ```
-    root@kafka-1:/# less /etc/kafka/kafka.properties
+    root@kafka-1:/# cat /etc/kafka/kafka.properties
     ```
 
 4. Other components of the cluster have similar configuration files. Explore them, too! Look up what the configuration properties do in more detail in the [Confluent docs](https://docs.confluent.io/current/installation/configuration/index.html)

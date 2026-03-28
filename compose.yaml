@@ -27,8 +27,8 @@ services:
             KAFKA_CONFLUENT_LICENSE_TOPIC_REPLICATION_FACTOR: 3
             KAFKA_CONFLUENT_METADATA_TOPIC_REPLICATION_FACTOR: 3
             KAFKA_CONFLUENT_BALANCER_TOPIC_REPLICATION_FACTOR: 3
-            KAFKA_METRIC_REPORTERS: io.confluent.metrics.reporter.ConfluentMetricsReporter
-            KAFKA_CONFLUENT_METRICS_REPORTER_BOOTSTRAP_SERVERS: kafka-1:9092,kafka-2:9092,kafka-3:9092
+#            KAFKA_METRIC_REPORTERS: io.confluent.metrics.reporter.ConfluentMetricsReporter
+#            KAFKA_CONFLUENT_METRICS_REPORTER_BOOTSTRAP_SERVERS: kafka-1:9092,kafka-2:9092,kafka-3:9092
             KAFKA_CONFLUENT_BALANCER_ENABLE: false
             # KAFKA_GROUP_COORDINATOR_REBALANCE_PROTOCOLS: classic,consumer
             # KAFKA_TRANSACTION_PARTITION_VERIFICATION_ENABLE: false
@@ -66,8 +66,8 @@ services:
             KAFKA_CONFLUENT_LICENSE_TOPIC_REPLICATION_FACTOR: 3
             KAFKA_CONFLUENT_METADATA_TOPIC_REPLICATION_FACTOR: 3
             KAFKA_CONFLUENT_BALANCER_TOPIC_REPLICATION_FACTOR: 3
-            KAFKA_METRIC_REPORTERS: io.confluent.metrics.reporter.ConfluentMetricsReporter
-            KAFKA_CONFLUENT_METRICS_REPORTER_BOOTSTRAP_SERVERS: kafka-1:9092,kafka-2:9092,kafka-3:9092
+#            KAFKA_METRIC_REPORTERS: io.confluent.metrics.reporter.ConfluentMetricsReporter
+#            KAFKA_CONFLUENT_METRICS_REPORTER_BOOTSTRAP_SERVERS: kafka-1:9092,kafka-2:9092,kafka-3:9092
             KAFKA_CONFLUENT_BALANCER_ENABLE: false
             # KAFKA_GROUP_COORDINATOR_REBALANCE_PROTOCOLS: classic,consumer
             # KAFKA_TRANSACTION_PARTITION_VERIFICATION_ENABLE: false
@@ -104,8 +104,8 @@ services:
             KAFKA_CONFLUENT_LICENSE_TOPIC_REPLICATION_FACTOR: 3
             KAFKA_CONFLUENT_METADATA_TOPIC_REPLICATION_FACTOR: 3
             KAFKA_CONFLUENT_BALANCER_TOPIC_REPLICATION_FACTOR: 3
-            KAFKA_METRIC_REPORTERS: io.confluent.metrics.reporter.ConfluentMetricsReporter
-            KAFKA_CONFLUENT_METRICS_REPORTER_BOOTSTRAP_SERVERS: kafka-1:9092,kafka-2:9092,kafka-3:9092
+#            KAFKA_METRIC_REPORTERS: io.confluent.metrics.reporter.ConfluentMetricsReporter
+#            KAFKA_CONFLUENT_METRICS_REPORTER_BOOTSTRAP_SERVERS: kafka-1:9092,kafka-2:9092,kafka-3:9092
             KAFKA_CONFLUENT_BALANCER_ENABLE: false
             # KAFKA_GROUP_COORDINATOR_REBALANCE_PROTOCOLS: classic,consumer
             # KAFKA_TRANSACTION_PARTITION_VERIFICATION_ENABLE: false
@@ -328,18 +328,18 @@ services:
         ports:
             - "9021:9021"
 
-    # tools:
-    #     image: cnfltraining/training-tools:7.5
-    #     restart: always
-    #     hostname: tools
-    #     container_name: tools
-    #     volumes:
-    #         - ${PWD}:/apps
-    #     environment:
-    #         CLASSPATH: "/usr/share/java/monitoring-interceptors/monitoring-interceptors-7.5.3.jar"
-    #     working_dir: /apps
-    #     command: /bin/bash
-    #     tty: true
+    tools:
+         image: cnfltraining/training-tools:7.5
+         restart: always
+         hostname: tools
+         container_name: tools
+         volumes:
+             - ${PWD}:/apps
+         environment:
+             CLASSPATH: "/usr/share/java/monitoring-interceptors/monitoring-interceptors-7.5.3.jar"
+         working_dir: /apps
+         command: /bin/bash
+         tty: true
 
 volumes:
     data-controller-1:
